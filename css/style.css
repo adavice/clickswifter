@@ -4,8 +4,11 @@
    ========================================================= */
 @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap");
 
+/* ==========================================================
+      1. Переменные тем
+      ========================================================== */
+
 :root {
-  /* Light Theme */
   --primary: #006fc9;
   --secondary: #0089c7;
   --accent: #0080d6;
@@ -20,8 +23,6 @@
   --on-accent: #ffffff;
   --font-heading: "Orbitron", "Varela Round", sans-serif;
   --font-body: "Rajdhani", "Quicksand", sans-serif;
-
-  /* срезанные углы */
   --cut: polygon(
     14px 0,
     100% 0,
@@ -55,6 +56,10 @@
   --on-accent: #02040a;
 }
 
+/* ==========================================================
+      2. Общие стили и типографика
+      ========================================================== */
+
 body {
   background-color: var(--background);
   color: var(--text);
@@ -70,7 +75,29 @@ body {
   color: var(--on-accent);
 }
 
-/* ---------- Header ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.04em;
+}
+
+h2 {
+  color: var(--primary);
+  font-weight: 900;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  text-shadow: var(--glow);
+}
+
+/* ==========================================================
+      3. Шапка: логотип и переключатель темы
+      ========================================================== */
+
 header {
   background-color: var(--surface);
   border-bottom: 1px solid var(--primary);
@@ -89,6 +116,7 @@ header {
 img.logo {
   content: url("../img/logo-light.svg");
 }
+
 [data-theme="dark"] img.logo {
   content: url("../img/logo-dark.svg");
 }
@@ -120,27 +148,10 @@ img.logo {
   display: none;
 }
 
-/* ---------- Typography ---------- */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  letter-spacing: 0.04em;
-}
+/* ==========================================================
+      4. Hero-баннер
+      ========================================================== */
 
-h2 {
-  color: var(--primary);
-  font-weight: 900;
-  font-size: clamp(1.6rem, 4vw, 2.5rem);
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  text-shadow: var(--glow);
-}
-
-/* ---------- Hero ---------- */
 .hero,
 .hero-banner {
   position: relative;
@@ -283,13 +294,83 @@ h2 {
   }
 }
 
-/* ---------- Sections ---------- */
-.device-section,
-.countries,
-.advantages,
-.contact {
-  padding: 120px 0;
+[data-theme="light"] .hero::before,
+[data-theme="light"] .hero-banner::before {
+  background: radial-gradient(
+      ellipse at center,
+      rgba(0, 90, 160, 0.45),
+      rgba(0, 120, 200, 0.2)
+    ),
+    linear-gradient(135deg, rgba(0, 140, 220, 0.6), rgba(110, 215, 255, 0.5));
 }
+
+[data-theme="light"] .hero::after,
+[data-theme="light"] .hero-banner::after {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(255, 255, 255, 0.12) 3px,
+    rgba(255, 255, 255, 0.12) 4px
+  );
+}
+
+[data-theme="light"] .hero-content p {
+  text-shadow: 0 1px 6px rgba(0, 40, 80, 0.8);
+}
+
+.hero-banner .hero-content {
+  max-width: 960px;
+}
+
+.hero-banner .hero-content h2 {
+  font-size: clamp(1.35rem, 4.4vw, 3.5rem);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.hero-content h2 span {
+  color: #00d4ff;
+}
+
+/* неоновая черта под текстом */
+.hero-content h2::after {
+  content: "";
+  display: block;
+  width: 180px;
+  max-width: 60%;
+  height: 4px;
+  margin: 1.5rem auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00c8ff 25%,
+    #006bff 75%,
+    transparent
+  );
+  box-shadow: 0 0 16px #00a2ff;
+}
+
+@media (max-width: 576px) {
+  .hero-banner .hero-content h2 {
+    animation: none;
+    text-shadow: -1px 0 #006bff, 1px 0 #00f0ff, 0 0 16px rgba(0, 163, 255, 0.7);
+  }
+}
+
+.hero-content h2 small {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+/* ==========================================================
+      5. Общее для секций
+      ========================================================== */
 
 /* техно-сетка */
 .countries,
@@ -300,6 +381,14 @@ h2 {
   background-size: 40px 40px;
 }
 
+.section-heading {
+  margin-bottom: 4rem;
+}
+
+/* ==========================================================
+      6. Блок "Any Device": карточки Terms / Privacy
+      ========================================================== */
+
 .device-section h4 {
   color: var(--text-light);
   margin-top: 1.5rem;
@@ -307,14 +396,10 @@ h2 {
   line-height: 1.6;
 }
 
-.section-heading {
-  margin-bottom: 4rem;
-}
 .countries h2 {
   margin-bottom: 3rem;
 }
 
-/* ---------- Countries ---------- */
 .countries img {
   width: 100px;
   height: auto;
@@ -368,7 +453,26 @@ h2 {
   clip-path: var(--cut-sm);
 }
 
-/* ---------- Advantages ---------- */
+.policy-icon {
+  display: inline-block;
+  font-size: 3.5rem;
+  line-height: 1;
+  margin-bottom: 1.25rem;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+/* ==========================================================
+      7. Блок преимуществ
+      ========================================================== */
+
+.device-section,
+.countries,
+.advantages,
+.contact {
+  padding: 120px 0;
+}
+
 .advantages {
   background-color: var(--surface);
   border-top: 1px solid var(--border);
@@ -424,7 +528,10 @@ h2 {
   text-shadow: var(--glow);
 }
 
-/* ---------- Contact ---------- */
+/* ==========================================================
+      8. Контакты
+      ========================================================== */
+
 .contact {
   position: relative;
   overflow: hidden;
@@ -489,7 +596,20 @@ h2 {
   filter: drop-shadow(0 0 8px #00b7ff);
 }
 
-/* ---------- Footer ---------- */
+[data-theme="light"] .contact-content {
+  background: linear-gradient(145deg, #0069b4, #0a86cc 55%, #0077b6);
+  box-shadow: inset 0 0 0 2px #7fdcff, inset 0 0 40px rgba(140, 225, 255, 0.55);
+}
+
+[data-theme="light"] .contact-content a,
+[data-theme="light"] .contact-content .contact-icon {
+  color: #fff;
+}
+
+/* ==========================================================
+      9. Футер
+      ========================================================== */
+
 footer {
   background: var(--surface);
   border-top: 1px solid var(--primary);
@@ -513,7 +633,10 @@ footer .container > div {
   }
 }
 
-/* ---------- Buttons ---------- */
+/* ==========================================================
+      10. Кнопки и signup (другие страницы)
+      ========================================================== */
+
 .btn-primary {
   background: linear-gradient(90deg, var(--primary), var(--accent));
   color: var(--on-accent);
@@ -535,53 +658,6 @@ footer .container > div {
   filter: brightness(1.15);
 }
 
-/* ---------- Forms ---------- */
-.contact-form {
-  background-color: var(--surface);
-}
-
-.contact-form .form-control {
-  background-color: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 0;
-  color: var(--text);
-  padding: 0.8rem;
-}
-
-.contact-form .form-control:focus {
-  border-color: var(--accent);
-  box-shadow: var(--glow);
-}
-
-.contact-form .form-control::placeholder {
-  color: var(--text-light);
-}
-
-.form-control-icon {
-  position: relative;
-}
-
-.form-control-icon .form-control {
-  padding: 1rem 1rem 1rem 2.5rem;
-  height: auto;
-  font-size: 1rem;
-}
-
-.form-control-icon i {
-  position: absolute;
-  left: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--accent);
-  pointer-events: none;
-}
-
-.form-control-icon i.textarea-icon {
-  top: 1.2rem;
-  transform: none;
-}
-
-/* ---------- Signup ---------- */
 /* тени внутренние: внешние обрезаются срезанными углами (clip-path) */
 .signup-section a {
   --btn-top: #0079bd;
@@ -639,6 +715,7 @@ footer .container > div {
 .signup-section a:visited {
   color: #fff;
 }
+
 [data-theme="dark"] .signup-section a:visited {
   color: #02040a;
 }
@@ -689,7 +766,59 @@ footer .container > div {
   }
 }
 
-/* ---------- Country select / dropdown ---------- */
+/* ==========================================================
+      11. Формы (другие страницы)
+      ========================================================== */
+
+.contact-form {
+  background-color: var(--surface);
+}
+
+.contact-form .form-control {
+  background-color: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text);
+  padding: 0.8rem;
+}
+
+.contact-form .form-control:focus {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.contact-form .form-control::placeholder {
+  color: var(--text-light);
+}
+
+.form-control-icon {
+  position: relative;
+}
+
+.form-control-icon .form-control {
+  padding: 1rem 1rem 1rem 2.5rem;
+  height: auto;
+  font-size: 1rem;
+}
+
+.form-control-icon i {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.form-control-icon i.textarea-icon {
+  top: 1.2rem;
+  transform: none;
+}
+
+/* ==========================================================
+      12. Выбор страны (другие страницы)
+      ========================================================== */
+
 .country-select {
   min-width: 200px;
   background-color: var(--panel);
@@ -773,10 +902,14 @@ footer .container > div {
   flex-shrink: 0;
 }
 
-/* ---------- Terms & Conditions ---------- */
+/* ==========================================================
+      13. Terms & Conditions
+      ========================================================== */
+
 .terms-section {
   background-color: var(--background);
 }
+
 .terms-wrapper {
   color: var(--text);
 }
@@ -807,6 +940,7 @@ footer .container > div {
 .terms-content p {
   margin-bottom: 1.2rem;
 }
+
 .terms-content br {
   margin-bottom: 10px;
 }
@@ -820,6 +954,7 @@ footer .container > div {
 .terms-content p strong {
   display: inline-block;
 }
+
 .terms-content p b {
   color: var(--primary);
 }
@@ -875,6 +1010,10 @@ footer .container > div {
   color: var(--text-light) !important;
 }
 
+/* ==========================================================
+      14. Адаптивность и анимации
+      ========================================================== */
+
 @media (max-width: 768px) {
   .country-dropdown .btn {
     min-width: unset;
@@ -895,95 +1034,4 @@ footer .container > div {
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* ---------- Светлая тема: голубой баннер и блок контактов ---------- */
-[data-theme="light"] .hero::before,
-[data-theme="light"] .hero-banner::before {
-  background: radial-gradient(
-      ellipse at center,
-      rgba(0, 90, 160, 0.45),
-      rgba(0, 120, 200, 0.2)
-    ),
-    linear-gradient(135deg, rgba(0, 140, 220, 0.6), rgba(110, 215, 255, 0.5));
-}
-
-[data-theme="light"] .hero::after,
-[data-theme="light"] .hero-banner::after {
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 3px,
-    rgba(255, 255, 255, 0.12) 3px,
-    rgba(255, 255, 255, 0.12) 4px
-  );
-}
-
-[data-theme="light"] .hero-content p {
-  text-shadow: 0 1px 6px rgba(0, 40, 80, 0.8);
-}
-
-[data-theme="light"] .contact-content {
-  background: linear-gradient(145deg, #0069b4, #0a86cc 55%, #0077b6);
-  box-shadow: inset 0 0 0 2px #7fdcff, inset 0 0 40px rgba(140, 225, 255, 0.55);
-}
-
-[data-theme="light"] .contact-content a,
-[data-theme="light"] .contact-content .contact-icon {
-  color: #fff;
-}
-
-.policy-icon {
-  display: inline-block;
-  font-size: 3.5rem;
-  line-height: 1;
-  margin-bottom: 1.25rem;
-}
-
-.policy-icon {
-  color: var(--accent);
-  text-shadow: var(--glow);
-}
-
-.hero-banner .hero-content {
-  max-width: 960px;
-}
-
-.hero-banner .hero-content h2 {
-  font-size: clamp(1.35rem, 4.4vw, 3.5rem);
-  line-height: 1.35;
-  letter-spacing: 0.04em;
-  margin: 0;
-  text-wrap: balance;
-}
-
-.hero-content h2 span {
-  color: #00d4ff;
-}
-
-/* неоновая черта под текстом */
-.hero-content h2::after {
-  content: '';
-  display: block;
-  width: 180px;
-  max-width: 60%;
-  height: 4px;
-  margin: 1.5rem auto 0;
-  background: linear-gradient(90deg, transparent, #00c8ff 25%, #006bff 75%, transparent);
-  box-shadow: 0 0 16px #00a2ff;
-}
-
-@media (max-width: 576px) {
-  .hero-banner .hero-content h2 {
-      animation: none;
-      text-shadow: -1px 0 #006bff, 1px 0 #00f0ff, 0 0 16px rgba(0, 163, 255, 0.7);
-  }
-}
-
-.hero-content h2 small {
-  display: block;
-  margin-top: 0.75rem;
-  font-size: 0.5em;
-  font-weight: 500;
-  letter-spacing: 0.12em;
 }
