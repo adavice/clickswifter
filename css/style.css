@@ -1,12 +1,4 @@
-/* =========================================================
-   Вариант 1: CYBERPUNK / NEON BLUE
-   Меняется только стиль, HTML остаётся без изменений
-   ========================================================= */
 @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap");
-
-/* ==========================================================
-      1. Переменные тем
-      ========================================================== */
 
 :root {
   --primary: #006fc9;
@@ -56,10 +48,6 @@
   --on-accent: #02040a;
 }
 
-/* ==========================================================
-      2. Общие стили и типографика
-      ========================================================== */
-
 body {
   background-color: var(--background);
   color: var(--text);
@@ -94,10 +82,6 @@ h2 {
   text-shadow: var(--glow);
 }
 
-/* ==========================================================
-      3. Шапка: логотип и переключатель темы
-      ========================================================== */
-
 header {
   background-color: var(--surface);
   border-bottom: 1px solid var(--primary);
@@ -112,7 +96,6 @@ header {
   object-fit: contain;
 }
 
-/* текстовый логотип вместо logo.png, HTML не меняется */
 img.logo {
   content: url("../img/logo-light.svg");
 }
@@ -148,10 +131,6 @@ img.logo {
   display: none;
 }
 
-/* ==========================================================
-      4. Hero-баннер
-      ========================================================== */
-
 .hero,
 .hero-banner {
   position: relative;
@@ -175,7 +154,6 @@ img.logo {
   text-align: center;
 }
 
-/* синяя тонировка */
 .hero::before,
 .hero-banner::before {
   content: "";
@@ -190,7 +168,6 @@ img.logo {
   z-index: 0;
 }
 
-/* сканлайны */
 .hero::after,
 .hero-banner::after {
   content: "";
@@ -229,7 +206,6 @@ img.logo {
   margin: 0 1rem;
 }
 
-/* уголки HUD-рамки */
 .hero-content::before,
 .hero-content::after {
   content: "";
@@ -335,7 +311,6 @@ img.logo {
   color: #00d4ff;
 }
 
-/* неоновая черта под текстом */
 .hero-content h2::after {
   content: "";
   display: block;
@@ -368,11 +343,6 @@ img.logo {
   letter-spacing: 0.12em;
 }
 
-/* ==========================================================
-      5. Общее для секций
-      ========================================================== */
-
-/* техно-сетка */
 .countries,
 .contact {
   background-color: var(--background);
@@ -384,10 +354,6 @@ img.logo {
 .section-heading {
   margin-bottom: 4rem;
 }
-
-/* ==========================================================
-      6. Блок "Any Device": карточки Terms / Privacy
-      ========================================================== */
 
 .device-section h4 {
   color: var(--text-light);
@@ -462,10 +428,6 @@ img.logo {
   text-shadow: var(--glow);
 }
 
-/* ==========================================================
-      7. Блок преимуществ
-      ========================================================== */
-
 .device-section,
 .countries,
 .advantages,
@@ -527,10 +489,6 @@ img.logo {
   color: var(--accent);
   text-shadow: var(--glow);
 }
-
-/* ==========================================================
-      8. Контакты
-      ========================================================== */
 
 .contact {
   position: relative;
@@ -606,10 +564,6 @@ img.logo {
   color: #fff;
 }
 
-/* ==========================================================
-      9. Футер
-      ========================================================== */
-
 footer {
   background: var(--surface);
   border-top: 1px solid var(--primary);
@@ -633,10 +587,6 @@ footer .container > div {
   }
 }
 
-/* ==========================================================
-      10. Кнопки и signup (другие страницы)
-      ========================================================== */
-
 .btn-primary {
   background: linear-gradient(90deg, var(--primary), var(--accent));
   color: var(--on-accent);
@@ -658,7 +608,6 @@ footer .container > div {
   filter: brightness(1.15);
 }
 
-/* тени внутренние: внешние обрезаются срезанными углами (clip-path) */
 .signup-section a {
   --btn-top: #0079bd;
   --btn-bottom: #005fb0;
@@ -693,7 +642,6 @@ footer .container > div {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-/* блик, пробегающий при наведении */
 .signup-section a::after {
   content: "";
   position: absolute;
@@ -766,10 +714,6 @@ footer .container > div {
   }
 }
 
-/* ==========================================================
-      11. Формы (другие страницы)
-      ========================================================== */
-
 .contact-form {
   background-color: var(--surface);
 }
@@ -814,10 +758,6 @@ footer .container > div {
   top: 1.2rem;
   transform: none;
 }
-
-/* ==========================================================
-      12. Выбор страны (другие страницы)
-      ========================================================== */
 
 .country-select {
   min-width: 200px;
@@ -901,10 +841,6 @@ footer .container > div {
   margin-right: 8px;
   flex-shrink: 0;
 }
-
-/* ==========================================================
-      13. Terms & Conditions
-      ========================================================== */
 
 .terms-section {
   background-color: var(--background);
@@ -1009,10 +945,6 @@ footer .container > div {
 .text-muted {
   color: var(--text-light) !important;
 }
-
-/* ==========================================================
-      14. Адаптивность и анимации
-      ========================================================== */
 
 @media (max-width: 768px) {
   .country-dropdown .btn {
